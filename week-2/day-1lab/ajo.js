@@ -1,3 +1,4 @@
+// Ajo.js A File that calculates the total weekly contribution of members in an Ajo group.
 const members = ["Abdul", "Bashir", "Chinedu", "Damilola", "Emeka", "Fatima", "Grace", "Hassan", "Ifeanyi", "Jumoke"];
 const  contributionperweekpermember = 5000;
 const totalweeklycontribution = members.length * contributionperweekpermember;
