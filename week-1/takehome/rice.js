@@ -1,4 +1,4 @@
-const costperBag = 85000;
+const costperBag = 92000;
 const percentagediscount = 10;
 const additionalvalueaddedtaxtothediscountedprice = 7.5;
 console.log (`The discount amount is: #${costperBag * percentagediscount / 100}`);
