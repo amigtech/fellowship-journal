@@ -1,10 +1,10 @@
 //Summation from 1 to 1000
 console.log("")
-let num = 0;
+let sum = 0;
 for (let i = 1; i <=100; i++) {
-   num = num   + i;
+   sum = sum   + i;
 }
-console.log(`The Total summation of 1 to 100 is: ${num}`);
+console.log(`The Total summation of 1 to 100 is: ${sum}`);
 
 //Program to print even Numbers from 1 to 20
 console.log();
