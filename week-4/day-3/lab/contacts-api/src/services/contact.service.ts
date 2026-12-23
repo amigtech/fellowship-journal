@@ -2,8 +2,10 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import type { Contact, ContactChanges, ContactInput } from "../types.js";
 
+// Define where contact records will be stored as a JSON file.
 const dataFile = resolve(process.cwd(), ".data", "contacts.json");
 
+// Check whether a value has the required structure of a contact.
 function isContact(value: unknown): value is Contact {
   if (typeof value !== "object" || value === null) return false;
 
@@ -16,6 +18,7 @@ function isContact(value: unknown): value is Contact {
   );
 }
 
+// Read existing contacts from the JSON file when the application starts.
 function loadContacts(): Contact[] {
   try {
     const parsed: unknown = JSON.parse(readFileSync(dataFile, "utf8"));
@@ -28,14 +31,18 @@ function loadContacts(): Contact[] {
   }
 }
 
+// Load saved contacts into memory when this service is initialized.
 const contacts = loadContacts();
+// Find the next available ID so new contacts have unique identifiers.
 let nextId = contacts.reduce((highest, contact) => Math.max(highest, contact.id), 0) + 1;
 
+// Create the data folder if necessary and save contacts to the JSON file.
 function saveContacts(): void {
   mkdirSync(dirname(dataFile), { recursive: true });
   writeFileSync(dataFile, JSON.stringify(contacts, null, 2), "utf8");
 }
 
+// Return all contacts or filter them using a search term.
 export function listContacts(search?: string): Contact[] {
   if (!search) return [...contacts];
 
@@ -47,10 +54,12 @@ export function listContacts(search?: string): Contact[] {
   );
 }
 
+// Find and return one contact using its ID.
 export function findContact(id: number): Contact | undefined {
   return contacts.find((contact) => contact.id === id);
 }
 
+// Create a new contact, save it and return the new record.
 export function addContact(input: ContactInput): Contact {
   const contact: Contact = { id: nextId++, ...input };
   contacts.push(contact);
@@ -58,6 +67,7 @@ export function addContact(input: ContactInput): Contact {
   return contact;
 }
 
+// Find a contact and update only the fields supplied.
 export function updateContact(id: number, changes: ContactChanges): Contact | undefined {
   const contact = findContact(id);
   if (!contact) return undefined;
@@ -70,6 +80,7 @@ export function updateContact(id: number, changes: ContactChanges): Contact | un
   return contact;
 }
 
+// Find a contact, remove it from the list and save the updated data.
 export function removeContact(id: number): boolean {
   const index = contacts.findIndex((contact) => contact.id === id);
   if (index === -1) return false;
